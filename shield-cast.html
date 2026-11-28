@@ -29,19 +29,17 @@
     <div class="wrap">
       <header class="chapter-header">
         <h1 id="ha-title">Cast to the NVIDIA SHIELD</h1>
-        <p class="lead">The reader sends the card ID to Home Assistant over Wi-Fi. Home Assistant sends the matching local MP3 to the SHIELD’s Google Cast player. Audio plays through the TV or receiver connected to the SHIELD.</p>
+        <p class="lead">Use the bedside reader (reader 2) and the same picture cards. The reader sends the card ID to Home Assistant over Wi-Fi. Select the SHIELD as the playback device to hear the story through its TV or receiver. The SHIELD needs no reader plugged into its USB port.</p>
         <ol class="flow" aria-label="Playback path"><li><span>Picture card</span></li><li><span>Home Assistant reader</span></li><li><span>Home Assistant</span></li><li><span>SHIELD via Google Cast</span></li></ol>
       </header>
       <div class="build">
         <aside class="parts" aria-labelledby="ha-parts">
-          <h2 id="ha-parts">Parts for the shared reader</h2>
-          <p class="small">Test the <a href="#speaker-test">SHIELD</a> or <a href="bedside.html">Pi 2 player</a> first. A NodeMCU-style ESP8266 can serve as the controller for both routes.</p>
+          <h2 id="ha-parts">Parts for reader 2</h2>
+          <p class="small">If the bedside reader already appears in Home Assistant, go to the <a href="#speaker-test">SHIELD playback test</a>. For a new reader, choose one of these builds.</p>
           <ul>
-            <li><strong>NodeMCU-style ESP8266 and a 3.3 V RC522</strong><br>Connect the reader to the controller with jumper wires.</li>
-            <li><a href="https://thepihut.com/products/atom-lite-esp32-development-kit">M5Stack ATOM Lite</a><br>ESP32 controller, model C008, for the plug-together option.</li>
-            <li><a href="https://thepihut.com/products/m5stack-rfid-unit-2-ws1850s">M5Stack RFID Unit 2</a><br>13.56 MHz reader, model U031-B. The unit includes a Grove cable.</li>
-            <li><strong>USB-C data cable and USB power</strong><br>Use the data cable to flash the ATOM Lite. Connect the reader with the Grove cable.</li>
-            <li><strong>Home Assistant and Wi-Fi</strong><br>Use the same reader design for the Pi 2 or SHIELD.</li>
+            <li><strong>RC522 with jumper wires.</strong> Use a NodeMCU-style ESP8266, a 3.3 V RC522 SPI module, seven jumper wires and a micro-USB data cable.</li>
+            <li><strong>Plug-together reader.</strong> Use an <a href="https://thepihut.com/products/atom-lite-esp32-development-kit">ATOM Lite (C008)</a>, an <a href="https://thepihut.com/products/m5stack-rfid-unit-2-ws1850s">RFID Unit 2 (U031-B)</a>, its Grove cable and a USB-C data cable.</li>
+            <li><strong>Both builds</strong> use USB for setup and power. During playback, the controller sends the scan to Home Assistant over Wi-Fi. The Pi 4’s USB keyboard reader sends its scan only to the Pi 4.</li>
           </ul>
           <div class="note"><strong>Optional case.</strong> Try the <a href="enclosures.html#rc522-cover">RC522 snap-fit cover</a> or print a case for the whole reader. The <a href="enclosures.html">case guide</a> links to the ATOM Lite files.</div>
         </aside>
@@ -56,14 +54,33 @@
             <p>Check where the sound comes out and whether casting wakes the TV or receiver. The SHIELD needs to reach Home Assistant’s internal URL to fetch the file. <a href="https://www.home-assistant.io/integrations/media_source/">Local media</a> · <a href="https://www.home-assistant.io/integrations/cast/#playing-media">Google Cast setup</a>.</p>
           </li>
           <li id="ha-reader">
-            <h2>Connect the shared Home Assistant reader</h2>
+            <h2>Connect reader 2 to Home Assistant</h2>
+            <p>Follow the instructions for your hardware. For the ATOM Lite, go to the <a href="#grove-reader">Grove cable connection</a>.</p>
+            <h3>RC522 and NodeMCU</h3>
             <figure class="guide-figure reader-figure">
               <img src="assets/rc522.webp" width="441" height="650" alt="Blue RC522 reader with a rectangular antenna and eight header pins" loading="lazy" decoding="async">
               <figcaption>The flat coil on the RC522 goes behind the card target. Leave clearance for the header at the other end. <a href="https://commons.wikimedia.org/wiki/File:RFID-RC522.jpg">JrawX / Wikimedia Commons</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. Resized.</figcaption>
             </figure>
-            <p><strong>Use a NodeMCU-style ESP8266.</strong> Power the board by micro-USB for setup. Use the <code>nodemcuv2</code> board profile in ESPHome. <a href="https://esphome.io/components/esp8266/">ESP8266 board profiles</a> · <a href="https://github.com/nodemcu/nodemcu-devkit-v1.0">NodeMCU reference board</a>.</p>
-            <p>For an SPI RC522 module, connect <strong>SCK to D5, MISO to D6, MOSI to D7, CS to D1 and RST to D2</strong>. CS may be marked SDA or NSS. Use <strong>3V3 and GND</strong> for reader power. The ESPHome configuration can leave IRQ open. Set up <code>spi</code> and <code>rc522_spi</code>, and forward scans with <code>homeassistant.tag_scanned</code>. Check for the tag in <strong>Settings → Tags</strong>. <a href="https://esphome.io/components/binary_sensor/rc522/">ESPHome wiring and scan example</a>.</p>
-            <details><summary>Use the plug-together reader</summary><p>Connect <strong>ATOM Lite → Grove cable → RFID Unit 2</strong>. Connect the ATOM Lite to your computer with a USB-C data cable. Open the project’s web installer in desktop Chrome or Edge, choose <strong>Non-Iron TagReader Atom Lite</strong> and flash it. Use the Home Assistant Companion app’s Bluetooth setup to give the reader Wi-Fi access, then add the discovered ESPHome device in Home Assistant. The reader handles the taps after setup. <a href="https://luka6000.github.io/non-iron-tagreader/#installation">Flash and set up the reader</a>.</p></details>
+            <p>Disconnect the NodeMCU from USB power before wiring. Match the labels on the boards to the diagram. Use the <code>nodemcuv2</code> board profile in ESPHome. <a href="https://esphome.io/components/esp8266/">ESP8266 board profiles</a> · <a href="https://github.com/nodemcu/nodemcu-devkit-v1.0#pin-map">NodeMCU board pin diagram</a>.</p>
+            <figure class="guide-figure diagram">
+              <img src="assets/nodemcu-reader-wiring.svg" width="360" height="324" alt="RC522 to NodeMCU wire pairs. SDA to D1, SCK to D5, MOSI to D7, MISO to D6, GND to GND, RST to D2 and 3.3 V to 3V3. Leave IRQ open." loading="lazy">
+              <figcaption>Each solid line is one jumper wire. Match the printed D labels on the NodeMCU. The diagram groups the connections by signal.</figcaption>
+            </figure>
+            <p>Use <strong>3V3 and GND</strong> for reader power. The chip-select pin may be marked SDA, NSS or CS. Leave IRQ open. Reconnect USB and add these blocks to the board’s ESPHome configuration with Wi-Fi and the native API enabled. <a href="https://esphome.io/components/binary_sensor/rc522/">ESPHome wiring and scan example</a>.</p>
+            <div class="code-box"><div class="code-bar"><span>ESPHome reader connections</span><button type="button" class="copy" hidden>Copy YAML</button></div><pre tabindex="0" aria-label="ESPHome RC522 wiring and scan action"><code>spi:
+  clk_pin: D5
+  miso_pin: D6
+  mosi_pin: D7
+
+rc522_spi:
+  cs_pin: D1
+  reset_pin: D2
+  on_tag:
+    then:
+      - homeassistant.tag_scanned: !lambda 'return x;'</code></pre></div>
+            <p>Install the configuration and add the ESPHome device in Home Assistant. Tap the shared card and check for its ID in <strong>Settings → Tags</strong>.</p>
+            <h3 id="grove-reader">ATOM Lite and Grove cable</h3>
+            <p>Connect <strong>ATOM Lite → Grove cable → RFID Unit 2</strong>. Connect the ATOM Lite to your computer with a USB-C data cable. Open the project’s web installer in desktop Chrome or Edge, choose <strong>Non-Iron TagReader Atom Lite</strong> and flash it. Use the Home Assistant Companion app’s Bluetooth setup to give the reader Wi-Fi access, then add the discovered ESPHome device in Home Assistant. The reader handles the taps after setup. <a href="https://luka6000.github.io/non-iron-tagreader/#installation">Flash and set up the reader</a>. Tap the shared card and check for its ID in <strong>Settings → Tags</strong>.</p>
           </li>
           <li id="tag-automation">
             <h2>Make one tag automation</h2>
@@ -80,7 +97,7 @@ actions:
       media_content_id: "media-source://media_source/local/fox-story.mp3"
       media_content_type: "audio/mpeg"
 mode: single</code></pre></div>
-            <p>For a stop card, create another tag automation and use <code>media_player.media_stop</code> or <code>media_player.media_pause</code>. If you use the same card with two Home Assistant readers, add the respective reader’s <code>device_id</code> to each tag trigger. If you move one reader between rooms for testing, enable one playback automation per card at a time. <a href="https://www.home-assistant.io/triggers/tag/">Tag trigger</a> · <a href="https://www.home-assistant.io/actions/media_player.play_media/">Play media action</a>.</p>
+            <p>If you already use this card at the bedside, enable only the action for the player you want to hear. Test both destinations in turn. For the shared stop card, target the same player and use <code>media_player.media_stop</code> or <code>media_player.media_pause</code>. If you later want a permanent tap point at the bed and another at the TV, add a second Home Assistant reader. Use each reader’s <code>device_id</code> in its tag trigger to select the room. <a href="https://www.home-assistant.io/triggers/tag/">Tag trigger</a> · <a href="https://www.home-assistant.io/actions/media_player.play_media/">Play media action</a>.</p>
           </li>
           <li>
             <h2>Add Music Assistant if you want a library</h2>

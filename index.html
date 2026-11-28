@@ -46,8 +46,14 @@
   </div>
   <section id="cards" class="finish wrap" aria-labelledby="cards-title">
     <h2 id="cards-title">Share cards between the DIY builds</h2>
-    <p>Start with a <strong>13.56 MHz MIFARE Classic 1K (S50)</strong> card. Scan it on both readers before ordering more. Each build records the card ID it sees, so register the physical card once on each system. The MP3 stays on the player or server. <a href="https://github.com/MiczFlor/RPi-Jukebox-RFID/blob/v2.9.0/components/rfid-reader/RC522/README.md#working-cardstags">Phoniebox Classic card support</a> · <a href="https://docs.m5stack.com/en/unit/Unit_RFID2">M5Stack reader specification</a>.</p>
-    <p>Use a different picture for each selection. Try a fox for one story, a moon for a bedtime playlist and a family photo for a recording. Use a bright stop card for the bedside reader. Test the deck with the child before you make more.</p>
+    <p>Fit one reader to the Pi 4 and put a second reader by the bed. Use two RC522 modules and one deck of <strong>13.56 MHz MIFARE Classic 1K (S50)</strong> cards. You can also use a compatible USB reader on the Pi 4. <a href="parts.html#reader-pair">Compare the reader options</a>.</p>
+    <figure class="guide-figure diagram">
+      <img src="assets/shared-card-routes.svg" width="384" height="368" alt="Tap reader 1 to play the story on the Pi 4. Tap reader 2 to send the card ID to Home Assistant, which plays the story on the Pi 2 or casts it to the SHIELD." loading="lazy">
+      <figcaption>The card selects the story. For reader 2, choose the playback device in the Home Assistant automation.</figcaption>
+    </figure>
+    <p><strong>Try one card first.</strong> On the Pi 4, <a href="phoniebox.html#assign-card">assign the fox card to the story folder</a>. Tap that same card on reader 2 and <a href="bedside.html#assign-card">assign it to the fox playlist</a>. Save the ID each system shows. They can display it differently. The audio stays on the player or server.</p>
+    <p>Tap the fox card on each reader in turn. Check that the same story plays on the intended speaker and the other player stays quiet. Repeat with the stop card before you add more stories.</p>
+    <p>Use a different picture for each selection. Try a fox for one story, a moon for a bedtime playlist and a family photo for a recording. Use a bright stop symbol on the shared stop card. Test the deck with the child before you make more.</p>
   </section>
 </main>
 </body>

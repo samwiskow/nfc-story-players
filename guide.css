@@ -52,6 +52,8 @@
   .guide-figure { margin-block: .75rem 1rem; }
   .guide-figure img { display: block; width: 100%; height: auto; border-radius: .55rem; background: #f0eadc; }
   .guide-figure figcaption, .route-figure figcaption { margin-top: .48rem; color: var(--muted); font-size: .84rem; line-height: 1.45; }
+  .diagram { max-width: 30rem; }
+  .steps h3 { font-size: 1.05rem; margin: 1.1rem 0 .38rem; }
   .overview-figure { margin: 0; }
   .overview-figure figcaption, .overview-figure a { color: #e2eddf; }
   .guide-photo-grid, .finish .print-options { display: grid; gap: clamp(1rem, 3vw, 2rem); margin: 0 0 1.5rem; }
@@ -195,6 +197,8 @@
     .links { margin-top: .45rem; }
     .guide-figure { break-inside: avoid; margin-block: .4rem .6rem; }
     .guide-figure img, .parts-photos .guide-figure img { max-height: 32mm; object-fit: contain; }
+    .diagram { max-width: 95mm; }
+    .guide-figure.diagram img { max-height: 104mm; width: auto; max-width: 100%; }
     .guide-photo-grid, .finish .print-options { gap: .75rem; margin-bottom: .65rem; }
     .finish .print-options > li { break-inside: avoid; }
     .finish p { margin-bottom: .35rem; }
