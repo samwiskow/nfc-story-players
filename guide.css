@@ -129,7 +129,9 @@
   details > p { margin: .55rem 0 0; }
   .small { font-size: .85rem; color: var(--muted); }
   .finish { padding-block: 3.6rem; }
-  .finish h1, #cards-title { font: 600 clamp(2.15rem, 4vw, 3rem)/1.06 var(--serif); letter-spacing: -.03em; margin: 0 0 .65rem; }
+  .finish + .finish { padding-top: 0; }
+  .finish h1, #cards-title, #picture-labels { font: 600 clamp(2.15rem, 4vw, 3rem)/1.06 var(--serif); letter-spacing: -.03em; margin: 0 0 .65rem; }
+  .finish table { max-width: 71ch; margin-bottom: 1rem; }
   .finish p { max-width: 71ch; }
   .finish ul, .finish ol { padding-left: 1.2rem; max-width: 71ch; }
   .finish li + li { margin-top: .44rem; }
@@ -161,6 +163,7 @@
     .bar a, .print { font-size: .76rem; }
     .steps > li { padding-left: 2.15rem; }
     .pins th, .pins td { padding-inline: .28rem; }
+    #uk-card-prices th, #uk-card-prices td { padding-inline: .25rem; }
   }
   @page { size: A4; margin: 12mm 13mm; }
   @media print {
@@ -174,7 +177,7 @@
     .hero-inner { padding: 0 0 .4rem; }
     .hero h1 { font-size: 26pt; margin: 0 0 .45rem; }
     .hero h1 br { display: none; }
-    .chapter-header h1, .finish h1, #cards-title { font-size: 21pt; }
+    .chapter-header h1, .finish h1, #cards-title, #picture-labels { font-size: 21pt; }
     h2 { font-family: var(--sans); font-weight: 700; font-size: 12pt; }
     p, .chapter .lead, .flow { margin-bottom: .5rem; }
     .chapter .lead { font-size: inherit; }
