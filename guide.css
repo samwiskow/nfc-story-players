@@ -63,7 +63,10 @@
   .reader-figure img { max-height: 16rem; object-fit: contain; }
   .finish .print-options { list-style: none; max-width: none; padding: 0; }
   .finish .print-options > li { margin: 0; }
-  .print-options h3 { margin: .8rem 0 .4rem; font-size: 1.12rem; }
+  .print-options h3 { margin: 0 0 .6rem; font-size: 1.12rem; }
+  .print-options .print-photo { margin-bottom: .95rem; }
+  .print-photo img { aspect-ratio: 4 / 3; object-fit: contain; }
+  .print-options > li > p { margin-top: .65rem; }
   .print-options figure figcaption { margin-bottom: .15rem; }
   .route-figure { margin-block: .7rem; }
   .route-figure .flow { margin: .35rem 0 0; }
