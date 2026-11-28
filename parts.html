@@ -41,10 +41,16 @@
         <figcaption><strong>RC522.</strong> Check the board and pin header. <a href="https://commons.wikimedia.org/wiki/File:RFID-RC522.jpg">JrawX / Wikimedia Commons</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. Resized.</figcaption>
       </figure>
     </div>
+    <h2 id="reader-pair">Choose two readers for one deck</h2>
+    <p>Use one reader at each place where the child will tap a card. Start with one <strong>13.56 MHz MIFARE Classic 1K (S50)</strong> card. Both readers must be able to read its ID. <a href="https://github.com/MiczFlor/RPi-Jukebox-RFID/blob/v2.9.0/components/rfid-reader/RC522/README.md#working-cardstags">Phoniebox Classic card support</a>.</p>
+    <ul>
+      <li><strong>Reader 1 · Pi 4 Phoniebox.</strong> Use a 3.3 V RC522 SPI module and eight jumper wires. For a build without jumper wires on the Pi, use a 13.56 MHz USB reader that supports Classic 1K and types the card ID followed by Enter. The common 125 kHz Neuftech USB reader uses a different deck. <a href="phoniebox.html#connect-reader">Connect either Pi 4 reader</a>.</li>
+      <li><strong>Reader 2 · Home Assistant.</strong> Use a second, identical RC522 module, seven jumper wires and a NodeMCU ESP8266. For a plug-together build, use an ATOM Lite and an RFID Unit 2 with a Grove cable. Either controller sends scans over Wi-Fi. Choose the Pi 2 bedside speaker or SHIELD Cast in Home Assistant. <a href="shield-cast.html#ha-reader">Connect either Home Assistant reader</a> · <a href="https://docs.m5stack.com/en/unit/Unit_RFID2">RFID Unit 2 specification</a>.</li>
+    </ul>
+    <h2>Check the rest of the build</h2>
     <ul>
       <li><strong>Audio and network.</strong> Choose the powered bedside speaker and check for a 3.5 mm stereo cable. Check that the USB Wi-Fi adapter connects on the Pi 2.</li>
       <li><strong>Power and storage.</strong> Check the microSD card for files you want to keep. Use a USB-C supply for the Pi 4 or a micro-USB supply for the Pi 2.</li>
-      <li><strong>Reader and cards.</strong> Check for an RC522 module, compatible blank cards and jumper wires. For the Home Assistant reader, add a controller.</li>
       <li><strong>Controls.</strong> Start with a picture stop card and a fixed volume. The first build needs no spare buttons or rotary knobs.</li>
     </ul>
     <p><strong>Optional Phoniebox light.</strong> Five pads marked <code>+5V</code>, <code>R</code>, <code>G</code>, <code>B</code> and <code>W</code> indicate an analogue strip with a shared positive supply. A short section could give a brief, dim white flash after a scan. Use a separate regulated 5 V supply sized for the strip and a compatible driver, such as a 3.3 V logic-level MOSFET circuit for the white channel. The driver switches the LED current. Keep the strip off the Pi GPIO pins. Test story playback first. <a href="https://learn.adafruit.com/rgb-led-strips/usage">Analogue LED strip driver principles</a>.</p>

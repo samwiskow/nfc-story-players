@@ -29,7 +29,7 @@
     <div class="wrap">
       <header class="chapter-header">
         <h1 id="bedside-title">Set up the Pi 2 bedside player</h1>
-        <p class="lead">The Pi 2 Model B v1.1 can play local MP3s through its 3.5 mm jack. Music Player Daemon (MPD) runs on the Pi. Home Assistant tells MPD which playlist to start when the reader scans a card.</p>
+        <p class="lead">The Pi 2 Model B v1.1 can play local MP3s through its 3.5 mm jack. Music Player Daemon (MPD) runs on the Pi. Reader 2 sends the card ID to Home Assistant over Wi-Fi. Home Assistant tells MPD which playlist to start.</p>
         <ol class="flow" aria-label="Playback path"><li><span>Picture card</span></li><li><span>Home Assistant reader</span></li><li><span>Home Assistant</span></li><li><span>Pi 2 with MPD</span></li><li><span>Powered speaker</span></li></ol>
       </header>
       <div class="build">
@@ -39,7 +39,7 @@
             <li><strong>Raspberry Pi 2 Model B v1.1 and microSD card</strong><br>Check the card’s contents before you write a fresh image. Use a micro-USB power supply.</li>
             <li><strong>USB Wi-Fi adapter</strong><br>Plug it into the Pi 2 and check that Raspberry Pi OS joins your Wi-Fi. Ethernet is available if the adapter needs a driver or the signal is weak.</li>
             <li><strong>Powered speaker and stereo cable</strong><br>Run a 3.5 mm cable from the Pi to the speaker input.</li>
-            <li><strong>One Home Assistant card reader</strong><br>Use the <a href="shield-cast.html#ha-reader">ESP8266 or plug-together reader</a>. You can test playback on the Pi before you build the reader.</li>
+            <li><strong>Reader 2 and the shared cards</strong><br>Use an RC522 with an ESP8266, or an ATOM Lite with an RFID Unit 2. The controller needs its own USB power. <a href="shield-cast.html#ha-reader">Wire and set up reader 2</a>.</li>
             <li><strong>Cases</strong><br>Use a standard Pi 2 case and try the <a href="enclosures.html#rc522-cover">snap-fit cover for the RC522 reader</a>.</li>
           </ul>
           <p class="cost"><a href="https://www.raspberrypi.com/products/raspberry-pi-2-model-b/">Pi 2 specifications</a> · <a href="https://www.home-assistant.io/integrations/mpd/">Home Assistant MPD integration</a></p>
@@ -81,7 +81,7 @@ mpc volume 20
 mpc play</code></pre></div>
             <p>Listen for the story at the bedside speaker. Run <code>mpc stop</code> after the test.</p>
           </li>
-          <li>
+          <li id="assign-card">
             <h2>Connect Home Assistant and assign a card</h2>
             <p>In <strong>Settings → Devices &amp; services</strong>, add <strong>Music Player Daemon (MPD)</strong> with the Pi’s network IP and port <strong>6600</strong>. Use the entity ID Home Assistant creates. Test the action below from <strong>Settings → Tools → Actions</strong>. After it plays, use the same action in a tag automation. To play a different story, save another playlist in MPD and use its name for <code>media_content_id</code>.</p>
             <div class="code-box"><div class="code-bar"><span>Home Assistant action for the Pi 2</span><button type="button" class="copy" hidden>Copy YAML</button></div><pre tabindex="0" aria-label="Home Assistant MPD test action"><code>action: media_player.play_media
@@ -90,12 +90,12 @@ target:
 data:
   media_content_type: playlist
   media_content_id: fox-story</code></pre></div>
-            <p><a href="shield-cast.html#ha-reader">Set up the shared reader</a> and <a href="shield-cast.html#tag-automation">make a tag automation</a>. Use the MPD action above in place of the Cast action. The Pi stores the story itself. Music Assistant is optional for this setup.</p>
+            <p>Tap the fox card from the Pi 4 deck on reader 2. In Home Assistant, open <strong>Settings → Tags</strong> and create an automation for the ID shown. Use the MPD action above. To use the living-room speaker instead, change the action to <a href="shield-cast.html#tag-automation">play the MP3 on the SHIELD</a>. Keep one playback action active for this card on reader 2.</p>
           </li>
         </ol>
       </div>
       <div class="bench">
-        <div class="test"><h2>Bedside bench test</h2><ul><li>Get the story to play from <code>mpc</code> first, then from Home Assistant, then from one card.</li><li>Reboot the Pi and repeat the card test. Add a stop card and set a comfortable bedtime volume. Give the story and stop cards <a href="index.html#picture-labels">distinct picture labels</a>.</li></ul></div>
+        <div class="test"><h2>Bedside bench test</h2><ul><li>Get the story to play from <code>mpc</code> first, then from Home Assistant, then from the fox card. Check that only the bedside player starts.</li><li>Reboot the Pi and repeat the card test. Add a stop card and set a comfortable bedtime volume. Give the story and stop cards <a href="index.html#picture-labels">distinct picture labels</a>.</li></ul></div>
         <aside class="links"><h2>If the player stays silent</h2><p>If <code>mpc</code> plays locally but Home Assistant cannot connect, check the Pi’s network address and port. If <code>mpc</code> also plays silently, check the MPD audio output and the speaker’s input and volume.</p></aside>
       </div>
     </div>
