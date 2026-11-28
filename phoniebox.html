@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build an offline Phoniebox with a Pi 4, RC522 reader and powered speaker.">
+  <title>Build a Phoniebox | NFC story player guide</title>
+  <link rel="stylesheet" href="guide.css">
+  <script src="guide.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#guide">Skip to the guide</a>
+<header class="bar">
+  <div class="wrap">
+    <nav aria-label="Guide pages">
+      <a href="index.html">Overview</a>
+      <a href="phoniebox.html" aria-current="page">Pi 4 Phoniebox</a>
+      <a href="bedside.html">Pi 2 bedside</a>
+      <a href="shield-cast.html">SHIELD Cast</a>
+      <a href="enclosures.html">3D-printed cases</a>
+      <a href="parts.html">Parts to check</a>
+    </nav>
+    <button type="button" class="print" hidden>Print page</button>
+  </div>
+</header>
+<main id="guide">
+  <section class="chapter" id="phoniebox" aria-labelledby="pi-title">
+    <div class="wrap">
+      <header class="chapter-header">
+        <h1 id="pi-title">Build a Phoniebox</h1>
+        <p class="lead">Use a Pi 4 with Phoniebox Classic 2.9. The RC522 reader lets it share a deck with the Home Assistant reader. Start with one card, one recording and a powered speaker on the bench.</p>
+        <ol class="flow" aria-label="Playback path"><li><span>Picture card</span></li><li><span>RC522 reader</span></li><li><span>Pi and microSD</span></li><li><span>Local speaker</span></li></ol>
+      </header>
+      <div class="build">
+        <aside class="parts" aria-labelledby="pi-parts">
+          <h2 id="pi-parts">Parts for the Pi build</h2>
+          <ul>
+            <li><strong>Raspberry Pi 4 and microSD card</strong><br>Use a USB-C power supply. A 16 GB card is enough for a first build and a small collection of MP3s. Check its contents before writing an image.</li>
+            <li><a href="https://www.rapidonline.com/joy-it-rfid-module-00-0843">Joy-it RC522 reader kit</a><br>The kit includes a test card. Add eight jumper wires and fit a header if the board arrives without one attached.</li>
+            <li><strong>Powered speaker</strong><br>Use a 3.5 mm stereo cable. The Pi’s jack carries audio and the speaker needs its own power.</li>
+            <li><strong>Case and picture labels</strong><br>Print a case with a flat area for the card. <a href="enclosures.html">Case layout and scan test</a>.</li>
+          </ul>
+          <p class="cost">Check what you already have before ordering a reader or cards. A single reader can serve both bench tests if you move it between builds.</p>
+          <div class="note"><strong>Watch the English build.</strong> The video lists a Pi 4 and a USB reader. Use it for the physical build, and use the Classic instructions on this page for the RC522 and software setup. <a href="https://www.youtube.com/watch?v=fXXwIHy8FOY">Watch on YouTube</a>.</div>
+        </aside>
+        <ol class="steps">
+          <li>
+            <h2>Prepare the Pi</h2>
+            <p>In Raspberry Pi Imager, select <strong>Raspberry Pi OS (Legacy) Lite</strong> and confirm the image says <strong>Bookworm</strong>. The Phoniebox install wiki recommends Bookworm. Write to a spare card, because Imager erases it. Set the hostname to <code>phoniebox</code>, set the username to <code>pi</code>, choose a password, and enable SSH. Enter your Wi-Fi settings or connect Ethernet for setup. <a href="https://github.com/MiczFlor/RPi-Jukebox-RFID/wiki/INSTALL">Phoniebox install wiki</a>.</p>
+          </li>
+          <li>
+            <h2>Wire the RC522 with the Pi unplugged</h2>
+            <p>Use <strong>3.3 V</strong> for the reader. Connect <strong>IRQ</strong> as well as the SPI signals. On some modules, the chip-select pin is labelled <strong>NSS</strong> or <strong>SS</strong> instead of <strong>SDA</strong>.</p>
+            <table class="pins">
+              <caption>RC522 to Pi 4. Use the physical pin number to place each wire.</caption>
+              <thead><tr><th scope="col">RC522</th><th scope="col">Pi signal</th><th scope="col">Physical pin</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">3.3 V / VCC</th><td>3.3 V</td><td>1</td></tr>
+                <tr><th scope="row">GND</th><td>Ground</td><td>6</td></tr>
+                <tr><th scope="row">SDA / NSS</th><td>GPIO 8 / CE0</td><td>24</td></tr>
+                <tr><th scope="row">SCK</th><td>GPIO 11</td><td>23</td></tr>
+                <tr><th scope="row">MOSI</th><td>GPIO 10</td><td>19</td></tr>
+                <tr><th scope="row">MISO</th><td>GPIO 9</td><td>21</td></tr>
+                <tr><th scope="row">IRQ</th><td>GPIO 24</td><td>18</td></tr>
+                <tr><th scope="row">RST</th><td>GPIO 25</td><td>22</td></tr>
+              </tbody>
+            </table>
+            <p class="small"><a href="https://github.com/ondryaso/pi-rc522#raspberry-pi">RC522 pin reference</a> · <a href="https://github.com/MiczFlor/RPi-Jukebox-RFID/blob/v2.9.0/components/rfid-reader/RC522/README.md">Phoniebox-specific wiring and cards</a></p>
+            <details><summary>Use a USB reader like the video</summary><p>Choose a USB keyboard-style reader that is supported by Phoniebox. Plug it into the Pi and select <strong>USB-Reader</strong> in the installer. The common Neuftech 125 kHz option uses EM4100-compatible cards. Those cards are separate from the 13.56 MHz deck used by the Home Assistant reader below. <a href="https://github.com/MiczFlor/RPi-Jukebox-RFID#shopping-list">Project reader list</a>.</p></details>
+          </li>
+          <li>
+            <h2>Install Classic and select the reader</h2>
+            <p>Connect the speaker before powering up. On your computer, run <code>ssh pi@phoniebox.local</code>, or substitute the Pi’s IP address. Run the commands below in that SSH session. They download the project’s installer and select the Classic 2.9.0 release.</p>
+            <div class="code-box"><div class="code-bar"><span>Terminal on the Pi</span><button type="button" class="copy" hidden>Copy commands</button></div><pre tabindex="0" aria-label="Phoniebox install commands"><code>cd ~
+wget -O install-jukebox.sh https://raw.githubusercontent.com/MiczFlor/RPi-Jukebox-RFID/v2.9.0/scripts/installscripts/install-jukebox.sh
+GIT_BRANCH=v2.9.0 bash install-jukebox.sh</code></pre></div>
+            <p>In the installer, choose local playback without Spotify, pick your audio output, and select <strong>RC522</strong> when it asks for the reader. Enable Samba if you want to copy files from Finder. Reboot when the installer asks. <a href="https://github.com/MiczFlor/RPi-Jukebox-RFID/releases/tag/v2.9.0">Classic 2.9.0 release</a>.</p>
+          </li>
+          <li>
+            <h2>Assign a picture card to the story</h2>
+            <p>Open <code>http://phoniebox.local</code> in your browser, or use the Pi’s IP address. In <strong>Folders and files</strong>, create a folder called <code>Fox story</code> and upload <code>fox-story.mp3</code>. If you enabled Samba, you can also copy the folder to the Phoniebox audio share. Press Play in the web interface to check the speaker.</p>
+            <p>Tap the test card, choose <strong>Register new card ID</strong>, then choose the <strong>Fox story</strong> folder and save. For a longer book, enable <strong>Resume</strong> for its folder. Set a low startup volume and a suitable maximum in Settings. <a href="https://github.com/MiczFlor/RPi-Jukebox-RFID/wiki/MANUAL#registering-rfid-cards-using-the-web-app">Card setup and playback controls</a>.</p>
+            <p>Use a second card with a stop symbol in place of a push button. Assign its card ID to the <code>CMDSTOP</code> control in Phoniebox. Use the web interface for volume. <a href="https://github.com/MiczFlor/RPi-Jukebox-RFID/wiki/MANUAL#phoniebox-controls-using-rfid-cards">Phoniebox control cards</a>.</p>
+          </li>
+        </ol>
+      </div>
+      <div class="bench">
+        <div class="test"><h2>Phoniebox bench test</h2><ul><li>Play the MP3 from the web interface first. Then tap the card and check that it starts the same story.</li><li>Pause a book with Resume enabled, play another folder, then tap the first card again. Check that the book resumes.</li><li>Once both checks pass, disconnect the Pi from the network and confirm the card still plays. Test it through the case lid before fixing the reader in place.</li></ul></div>
+        <aside class="links"><h2>If the card does nothing</h2><p>Check <strong>IRQ on pin 18</strong>, the 3.3 V supply and the card type first. Use the kit’s test card. If the web interface also plays silently, check the audio output before changing the reader.</p></aside>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

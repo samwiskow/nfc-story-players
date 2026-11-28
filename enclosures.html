@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Plan a case for a Phoniebox or Home Assistant card reader and test scans through the lid.">
+  <title>Print a case on the A1 mini | NFC story player guide</title>
+  <link rel="stylesheet" href="guide.css">
+  <script src="guide.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#guide">Skip to the guide</a>
+<header class="bar">
+  <div class="wrap">
+    <nav aria-label="Guide pages">
+      <a href="index.html">Overview</a>
+      <a href="phoniebox.html">Pi 4 Phoniebox</a>
+      <a href="bedside.html">Pi 2 bedside</a>
+      <a href="shield-cast.html">SHIELD Cast</a>
+      <a href="enclosures.html" aria-current="page">3D-printed cases</a>
+      <a href="parts.html">Parts to check</a>
+    </nav>
+    <button type="button" class="print" hidden>Print page</button>
+  </div>
+</header>
+<main id="guide">
+  <section id="enclosures" class="finish wrap" aria-labelledby="enclosures-title">
+    <h1 id="enclosures-title">Print a case on the A1 mini</h1>
+    <p>The Bambu Lab A1 mini has a build volume of <strong>180 × 180 × 180 mm</strong>. Use PLA for the first test. For the Pi 4 case, print the base and lid as separate parts and check both on the A1 mini plate in Bambu Studio. <a href="https://store.bblcdn.eu/s8/default/87c1a9ef9f3a438a87d8f19fd8faea58/Bambu-Lab-A1-mini-tech-specs.pdf">A1 mini specifications</a>.</p>
+    <ul>
+      <li><strong>Pi 4 Phoniebox.</strong> Make a low box with a vented base and a removable lid. Put the RC522 just below a flat area marked with a card symbol. Place it beside the Pi so the antenna is clear of the Pi and its connectors. Leave access to USB-C power, the 3.5 mm jack and the microSD card. Keep the powered speaker separate. <a href="https://pip.raspberrypi.com/categories/559-mechanical">Pi 4 mounting drawing</a>.</li>
+      <li><strong>Pi 2 bedside and SHIELD Cast.</strong> The part the child touches is a small USB-powered reader case. Use a standard Pi 2 case by the speaker. For your bare ESP8266 and RC522, measure both boards with the headers and cables fitted. Leave an opening for the micro-USB plug and keep the ESP8266’s Wi-Fi antenna clear of metal. The plug-together ATOM Lite and RFID Unit 2 build has its own case files. <a href="https://github.com/luka6000/non-iron-tagreader/tree/main/STLs">ATOM Lite case files</a>.</li>
+    </ul>
+    <h2>Test the card area first</h2>
+    <ol>
+      <li>Check that the bare reader scans your story and stop cards.</li>
+      <li>Print a small, flat sample in the intended lid material. Start with 1.6 mm. Hold it over the reader in its planned position and try several taps with both cards. If scans miss, try a thinner sample or move the reader closer. Keep screws and other metal clear of the antenna. <a href="https://community.nxp.com/t5/NFC/RFID-Tag-Reader-question/td-p/1668507">NXP guidance on metal near the antenna</a>.</li>
+      <li>Fit the boards and close the lid. Check that the plugs fit, the case stays steady when tapped, and the cards still scan in the intended room.</li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>

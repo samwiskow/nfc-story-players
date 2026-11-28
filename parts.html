@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check the power, audio, storage and reader parts for a tap-to-play story box.">
+  <title>Check your parts | NFC story player guide</title>
+  <link rel="stylesheet" href="guide.css">
+  <script src="guide.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#guide">Skip to the guide</a>
+<header class="bar">
+  <div class="wrap">
+    <nav aria-label="Guide pages">
+      <a href="index.html">Overview</a>
+      <a href="phoniebox.html">Pi 4 Phoniebox</a>
+      <a href="bedside.html">Pi 2 bedside</a>
+      <a href="shield-cast.html">SHIELD Cast</a>
+      <a href="enclosures.html">3D-printed cases</a>
+      <a href="parts.html" aria-current="page">Parts to check</a>
+    </nav>
+    <button type="button" class="print" hidden>Print page</button>
+  </div>
+</header>
+<main id="guide">
+  <section id="hardware" class="finish wrap" aria-labelledby="hardware-title">
+    <h1 id="hardware-title">Check your parts</h1>
+    <ul>
+      <li><strong>Audio and network.</strong> Choose the powered bedside speaker and check for a 3.5 mm stereo cable. Check that the USB Wi-Fi adapter connects on the Pi 2.</li>
+      <li><strong>Power and storage.</strong> Check the microSD card for files you want to keep. Use a USB-C supply for the Pi 4 or a micro-USB supply for the Pi 2.</li>
+      <li><strong>Reader and cards.</strong> Check for an RC522 module, compatible blank cards and jumper wires. For the Home Assistant reader, add a controller.</li>
+      <li><strong>Controls.</strong> Start with a picture stop card and a fixed volume. The first build needs no spare buttons or rotary knobs.</li>
+    </ul>
+    <p><strong>Optional Phoniebox light.</strong> Five pads marked <code>+5V</code>, <code>R</code>, <code>G</code>, <code>B</code> and <code>W</code> indicate an analogue strip with a shared positive supply. A short section could give a brief, dim white flash after a scan. Use a separate regulated 5 V supply sized for the strip and a compatible driver, such as a 3.3 V logic-level MOSFET circuit for the white channel. The driver switches the LED current. Keep the strip off the Pi GPIO pins. Test story playback first. <a href="https://learn.adafruit.com/rgb-led-strips/usage">Analogue LED strip driver principles</a>.</p>
+  </section>
+</main>
+</body>
+</html>

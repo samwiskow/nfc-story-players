@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Use an NFC reader and Home Assistant to cast a local story to an NVIDIA SHIELD.">
+  <title>Cast to the NVIDIA SHIELD | NFC story player guide</title>
+  <link rel="stylesheet" href="guide.css">
+  <script src="guide.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#guide">Skip to the guide</a>
+<header class="bar">
+  <div class="wrap">
+    <nav aria-label="Guide pages">
+      <a href="index.html">Overview</a>
+      <a href="phoniebox.html">Pi 4 Phoniebox</a>
+      <a href="bedside.html">Pi 2 bedside</a>
+      <a href="shield-cast.html" aria-current="page">SHIELD Cast</a>
+      <a href="enclosures.html">3D-printed cases</a>
+      <a href="parts.html">Parts to check</a>
+    </nav>
+    <button type="button" class="print" hidden>Print page</button>
+  </div>
+</header>
+<main id="guide">
+  <section class="chapter ha" id="home-assistant" aria-labelledby="ha-title">
+    <div class="wrap">
+      <header class="chapter-header">
+        <h1 id="ha-title">Cast to the NVIDIA SHIELD</h1>
+        <p class="lead">The reader sends the card ID to Home Assistant over Wi-Fi. Home Assistant sends the matching local MP3 to the SHIELD’s Google Cast player. Audio plays through the TV or receiver connected to the SHIELD.</p>
+        <ol class="flow" aria-label="Playback path"><li><span>Picture card</span></li><li><span>Home Assistant reader</span></li><li><span>Home Assistant</span></li><li><span>SHIELD via Google Cast</span></li></ol>
+      </header>
+      <div class="build">
+        <aside class="parts" aria-labelledby="ha-parts">
+          <h2 id="ha-parts">Parts for the shared reader</h2>
+          <p class="small">Test the <a href="#speaker-test">SHIELD</a> or <a href="bedside.html">Pi 2 player</a> first. A NodeMCU-style ESP8266 can serve as the controller for both routes.</p>
+          <ul>
+            <li><strong>NodeMCU-style ESP8266 and a 3.3 V RC522</strong><br>Connect the reader to the controller with jumper wires.</li>
+            <li><a href="https://thepihut.com/products/atom-lite-esp32-development-kit">M5Stack ATOM Lite</a><br>ESP32 controller, model C008, for the plug-together option.</li>
+            <li><a href="https://thepihut.com/products/m5stack-rfid-unit-2-ws1850s">M5Stack RFID Unit 2</a><br>13.56 MHz reader, model U031-B. The unit includes a Grove cable.</li>
+            <li><strong>USB-C data cable and USB power</strong><br>Use the data cable to flash the ATOM Lite. Connect the reader with the Grove cable.</li>
+            <li><strong>Home Assistant and Wi-Fi</strong><br>Use the same reader design for the Pi 2 or SHIELD.</li>
+          </ul>
+          <div class="note"><strong>Optional case.</strong> Print a custom case for your ESP8266 and RC522, or use the project’s files for the ATOM Lite build. <a href="enclosures.html">Case options</a>.</div>
+        </aside>
+        <ol class="steps">
+          <li id="speaker-test">
+            <h2>Play one MP3 on the SHIELD</h2>
+            <p>Put <code>fox-story.mp3</code> in Home Assistant’s <strong>My media</strong> through the Media browser, or copy it into <code>/media</code> on Home Assistant OS. Select the SHIELD’s <strong>Google Cast</strong> entity in the media browser and play the file. The Android TV Remote integration handles remote buttons and apps.</p>
+            <p>Check where the sound comes out and whether casting wakes the TV or receiver. The SHIELD needs to reach Home Assistant’s internal URL to fetch the file. <a href="https://www.home-assistant.io/integrations/media_source/">Local media</a> · <a href="https://www.home-assistant.io/integrations/cast/#playing-media">Google Cast setup</a>.</p>
+          </li>
+          <li id="ha-reader">
+            <h2>Connect the shared Home Assistant reader</h2>
+            <p><strong>Use a NodeMCU-style ESP8266.</strong> Power the board by micro-USB for setup. Use the <code>nodemcuv2</code> board profile in ESPHome. <a href="https://esphome.io/components/esp8266/">ESP8266 board profiles</a> · <a href="https://github.com/nodemcu/nodemcu-devkit-v1.0">NodeMCU reference board</a>.</p>
+            <p>For an SPI RC522 module, connect <strong>SCK to D5, MISO to D6, MOSI to D7, CS to D1 and RST to D2</strong>. CS may be marked SDA or NSS. Use <strong>3V3 and GND</strong> for reader power. The ESPHome configuration can leave IRQ open. Set up <code>spi</code> and <code>rc522_spi</code>, and forward scans with <code>homeassistant.tag_scanned</code>. Check for the tag in <strong>Settings → Tags</strong>. <a href="https://esphome.io/components/binary_sensor/rc522/">ESPHome wiring and scan example</a>.</p>
+            <details><summary>Use the plug-together reader</summary><p>Connect <strong>ATOM Lite → Grove cable → RFID Unit 2</strong>. Connect the ATOM Lite to your computer with a USB-C data cable. Open the project’s web installer in desktop Chrome or Edge, choose <strong>Non-Iron TagReader Atom Lite</strong> and flash it. Use the Home Assistant Companion app’s Bluetooth setup to give the reader Wi-Fi access, then add the discovered ESPHome device in Home Assistant. The reader handles the taps after setup. <a href="https://luka6000.github.io/non-iron-tagreader/#installation">Flash and set up the reader</a>.</p></details>
+          </li>
+          <li id="tag-automation">
+            <h2>Make one tag automation</h2>
+            <p>Go to <strong>Settings → Tags</strong>, tap the card and note the tag ID. Create an automation from that tag. In <strong>Add action</strong>, select the SHIELD Google Cast entity under <strong>By target</strong>. Choose <strong>Play specified media</strong> and pick the MP3 from local media. Or paste the example into the automation’s YAML editor and replace the sample tag ID, Cast entity ID and file path.</p>
+            <div class="code-box"><div class="code-bar"><span>One-card automation</span><button type="button" class="copy" hidden>Copy YAML</button></div><pre tabindex="0" aria-label="Home Assistant automation example"><code>alias: Play the fox story
+triggers:
+  - trigger: tag
+    tag_id: "REPLACE_WITH_SCANNED_TAG_ID"
+actions:
+  - action: media_player.play_media
+    target:
+      entity_id: media_player.replace_with_your_cast_player
+    data:
+      media_content_id: "media-source://media_source/local/fox-story.mp3"
+      media_content_type: "audio/mpeg"
+mode: single</code></pre></div>
+            <p>For a stop card, create another tag automation and use <code>media_player.media_stop</code> or <code>media_player.media_pause</code>. If you use the same card with two Home Assistant readers, add the respective reader’s <code>device_id</code> to each tag trigger. If you move one reader between rooms for testing, enable one playback automation per card at a time. <a href="https://www.home-assistant.io/triggers/tag/">Tag trigger</a> · <a href="https://www.home-assistant.io/actions/media_player.play_media/">Play media action</a>.</p>
+          </li>
+          <li>
+            <h2>Add Music Assistant if you want a library</h2>
+            <p>For short files on a speaker that passed step 1, direct playback is enough. Add Music Assistant for a browsable library, playlists, supported speaker providers, or progress through longer books.</p>
+            <p>On Home Assistant OS, install the <strong>Music Assistant app</strong> to run the server. Add the <strong>Music Assistant integration</strong> to expose its players to automations. In Music Assistant, select the speaker’s provider and add <strong>Filesystem (local disk)</strong> for files on the server or the remote share provider for a NAS. Test the story in Music Assistant, then use <code>music_assistant.play_media</code> in the tag automation with that item’s URI and the Music Assistant player. Audiobookshelf is optional if you want progress synced with its app. <a href="https://www.music-assistant.io/get-started/">Music Assistant setup</a> · <a href="https://www.music-assistant.io/music-providers/local-files/">Local files</a> · <a href="https://www.music-assistant.io/faq/massplaymedia/">Automation action</a> · <a href="https://www.music-assistant.io/music-providers/audiobookshelf/">Audiobookshelf</a>.</p>
+          </li>
+        </ol>
+      </div>
+      <div class="bench">
+        <div class="test"><h2>Cast bench test</h2><ul><li>Turn off your phone screen and tap the card. Confirm that the story plays through the living-room AV setup.</li><li>Tap the stop card and confirm playback stops or pauses.</li><li>Restart the reader and repeat both checks once it rejoins Wi-Fi.</li></ul></div>
+        <aside class="links"><h2>If the speaker stays silent</h2><p>Look for the timestamp in Settings → Tags. If the scan arrived, check the automation trace and play the same file from the Cast media browser. If the scan did not arrive, check the reader’s wiring, Wi-Fi and card type.</p></aside>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

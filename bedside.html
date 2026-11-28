@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Use a Pi 2 and Music Player Daemon as a Home Assistant story player.">
+  <title>Set up a Pi 2 bedside player | NFC story player guide</title>
+  <link rel="stylesheet" href="guide.css">
+  <script src="guide.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#guide">Skip to the guide</a>
+<header class="bar">
+  <div class="wrap">
+    <nav aria-label="Guide pages">
+      <a href="index.html">Overview</a>
+      <a href="phoniebox.html">Pi 4 Phoniebox</a>
+      <a href="bedside.html" aria-current="page">Pi 2 bedside</a>
+      <a href="shield-cast.html">SHIELD Cast</a>
+      <a href="enclosures.html">3D-printed cases</a>
+      <a href="parts.html">Parts to check</a>
+    </nav>
+    <button type="button" class="print" hidden>Print page</button>
+  </div>
+</header>
+<main id="guide">
+  <section class="chapter bedside" id="bedside" aria-labelledby="bedside-title">
+    <div class="wrap">
+      <header class="chapter-header">
+        <h1 id="bedside-title">Set up the Pi 2 bedside player</h1>
+        <p class="lead">The Pi 2 Model B v1.1 can play local MP3s through its 3.5 mm jack. Music Player Daemon (MPD) runs on the Pi. Home Assistant tells MPD which playlist to start when the reader scans a card.</p>
+        <ol class="flow" aria-label="Playback path"><li><span>Picture card</span></li><li><span>Home Assistant reader</span></li><li><span>Home Assistant</span></li><li><span>Pi 2 with MPD</span></li><li><span>Powered speaker</span></li></ol>
+      </header>
+      <div class="build">
+        <aside class="parts" aria-labelledby="bedside-parts">
+          <h2 id="bedside-parts">Parts for the bedside</h2>
+          <ul>
+            <li><strong>Raspberry Pi 2 Model B v1.1 and microSD card</strong><br>Check the card’s contents before you write a fresh image. Use a micro-USB power supply.</li>
+            <li><strong>USB Wi-Fi adapter</strong><br>Plug it into the Pi 2 and check that Raspberry Pi OS joins your Wi-Fi. Ethernet is available if the adapter needs a driver or the signal is weak.</li>
+            <li><strong>Powered speaker and stereo cable</strong><br>Run a 3.5 mm cable from the Pi to the speaker input.</li>
+            <li><strong>One Home Assistant card reader</strong><br>Use the <a href="shield-cast.html#ha-reader">ESP8266 or plug-together reader</a>. You can test playback on the Pi before you build the reader.</li>
+            <li><strong>Cases</strong><br>Use a standard Pi 2 case and <a href="enclosures.html">print a small case for the card reader</a>.</li>
+          </ul>
+          <p class="cost"><a href="https://www.raspberrypi.com/products/raspberry-pi-2-model-b/">Pi 2 specifications</a> · <a href="https://www.home-assistant.io/integrations/mpd/">Home Assistant MPD integration</a></p>
+        </aside>
+        <ol class="steps">
+          <li>
+            <h2>Prepare the Pi and connect the speaker</h2>
+            <p>Use a <strong>32-bit Raspberry Pi OS Lite</strong> image for revision 1.1. Set the Wi-Fi name, password and country in Imager and enable SSH for setup from another computer. Plug in the USB Wi-Fi adapter and powered speaker, then boot. Run <code>nmcli device status</code> to check that Wi-Fi is connected and <code>ip -4 -br address</code> to find its address. If the Pi does not see the adapter, use Ethernet to finish the first test. <a href="https://www.raspberrypi.com/documentation/computers/configuration.html">Raspberry Pi wireless setup</a>.</p>
+            <p>Start with the speaker volume low. Install the player and its command-line control tool on the Pi.</p>
+            <div class="code-box"><div class="code-bar"><span>Terminal on the Pi 2</span><button type="button" class="copy" hidden>Copy commands</button></div><pre tabindex="0" aria-label="Install MPD and the mpc client"><code>sudo apt update
+sudo apt install mpd mpc alsa-utils
+aplay -L | grep Headphones</code></pre></div>
+            <p>Look for <code>sysdefault:CARD=Headphones</code> in the output. Use the name reported by your Pi if it differs. <a href="https://www.raspberrypi.com/documentation/computers/os.html">Raspberry Pi OS audio on Lite</a>.</p>
+          </li>
+          <li>
+            <h2>Set the audio output and local connection</h2>
+            <p>In <code>/etc/mpd.conf</code>, set the active ALSA output block to the example below. Keep the package’s music and playlist directories. Keep the localhost binding and add a second <code>bind_to_address</code> for the Pi’s Wi-Fi IP, or its Ethernet IP if you use a cable. Reserve that IP on your router so it stays the same. Keep port <strong>6600</strong> on your home network.</p>
+            <div class="code-box"><div class="code-bar"><span>MPD audio output block</span><button type="button" class="copy" hidden>Copy config</button></div><pre tabindex="0" aria-label="MPD output configuration"><code>audio_output {
+    type       "alsa"
+    name       "Bedside jack"
+    device     "sysdefault:CARD=Headphones"
+    mixer_type "software"
+}</code></pre></div>
+            <p>If <code>mpd.socket</code> is active, disable it with <code>sudo systemctl disable --now mpd.socket</code> so the service uses the addresses from <code>mpd.conf</code>. Run <code>sudo systemctl enable mpd.service</code> and <code>sudo systemctl restart mpd.service</code>. <a href="https://wiki.debian.org/mpd">Debian MPD setup</a> · <a href="https://mpd.readthedocs.io/en/stable/user.html">MPD configuration manual</a>.</p>
+          </li>
+          <li>
+            <h2>Save and play one story on the Pi</h2>
+            <p>Copy one MP3 to the Pi as <code>~/fox-story.mp3</code>. On a fresh MPD setup with the default music directory, run the commands below. They copy the file, replace the test play queue, and save it as <code>fox-story</code>.</p>
+            <div class="code-box"><div class="code-bar"><span>Make the first playlist</span><button type="button" class="copy" hidden>Copy commands</button></div><pre tabindex="0" aria-label="Create and test the first MPD playlist"><code>sudo install -m 0644 ~/fox-story.mp3 /var/lib/mpd/music/fox-story.mp3
+mpc update --wait
+mpc clear
+mpc add fox-story.mp3
+mpc save fox-story
+mpc volume 20
+mpc play</code></pre></div>
+            <p>Listen for the story at the bedside speaker. Run <code>mpc stop</code> after the test.</p>
+          </li>
+          <li>
+            <h2>Connect Home Assistant and assign a card</h2>
+            <p>In <strong>Settings → Devices &amp; services</strong>, add <strong>Music Player Daemon (MPD)</strong> with the Pi’s network IP and port <strong>6600</strong>. Use the entity ID Home Assistant creates. Test the action below from <strong>Settings → Tools → Actions</strong>. After it plays, use the same action in a tag automation. To play a different story, save another playlist in MPD and use its name for <code>media_content_id</code>.</p>
+            <div class="code-box"><div class="code-bar"><span>Home Assistant action for the Pi 2</span><button type="button" class="copy" hidden>Copy YAML</button></div><pre tabindex="0" aria-label="Home Assistant MPD test action"><code>action: media_player.play_media
+target:
+  entity_id: media_player.replace_with_your_mpd_player
+data:
+  media_content_type: playlist
+  media_content_id: fox-story</code></pre></div>
+            <p><a href="shield-cast.html#ha-reader">Set up the shared reader</a> and <a href="shield-cast.html#tag-automation">make a tag automation</a>. Use the MPD action above in place of the Cast action. The Pi stores the story itself. Music Assistant is optional for this setup.</p>
+          </li>
+        </ol>
+      </div>
+      <div class="bench">
+        <div class="test"><h2>Bedside bench test</h2><ul><li>Get the story to play from <code>mpc</code> first, then from Home Assistant, then from one card.</li><li>Reboot the Pi and repeat the card test. Add a stop card and set a comfortable bedtime volume.</li></ul></div>
+        <aside class="links"><h2>If the player stays silent</h2><p>If <code>mpc</code> plays locally but Home Assistant cannot connect, check the Pi’s network address and port. If <code>mpc</code> also plays silently, check the MPD audio output and the speaker’s input and volume.</p></aside>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
