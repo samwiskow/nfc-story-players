@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Plan a case for a Phoniebox or Home Assistant card reader and test scans through the lid.">
+  <meta name="description" content="Compare MakerWorld print options or plan a case for an A1 mini, then test scans through the lid.">
   <title>Print a case on the A1 mini | NFC story player guide</title>
   <link rel="stylesheet" href="guide.css">
   <script src="guide.js" defer></script>
@@ -32,6 +32,13 @@
       <li><strong>Pi 4 Phoniebox.</strong> Make a low box with a vented base and a removable lid. Put the RC522 just below a flat area marked with a card symbol. Place it beside the Pi so the antenna is clear of the Pi and its connectors. Leave access to USB-C power, the 3.5 mm jack and the microSD card. Keep the powered speaker separate. <a href="https://pip.raspberrypi.com/categories/559-mechanical">Pi 4 mounting drawing</a>.</li>
       <li><strong>Pi 2 bedside and SHIELD Cast.</strong> The part the child touches is a small USB-powered reader case. Use a standard Pi 2 case by the speaker. For your bare ESP8266 and RC522, measure both boards with the headers and cables fitted. Leave an opening for the micro-USB plug and keep the ESP8266’s Wi-Fi antenna clear of metal. The plug-together ATOM Lite and RFID Unit 2 build has its own case files. <a href="https://github.com/luka6000/non-iron-tagreader/tree/main/STLs">ATOM Lite case files</a>.</li>
     </ul>
+    <h2 id="makerworld-options">Ready-made models on MakerWorld</h2>
+    <ul>
+      <li id="rc522-cover"><strong>RC522 snap-fit cover.</strong> A small first print for any of the DIY builds that use the RC522 and a separate speaker. It covers the reader and leaves the pins accessible. MakerWorld lists an A1 mini profile with a 48-minute estimate. Check that your reader and its fitted pin header match the model. <a href="https://makerworld.com/en/models/1138722-rfid-rc522-snap-fit-cover-no-glue-screws-needed#profileId-1140692">RC522 cover and print profile</a>.</li>
+      <li><strong>Radio-style Phoniebox.</strong> A full case with a card slot. The listed build uses a Pi 4, PN532 reader, rotary encoder and power bank. The designer’s profile estimates about 33 hours across five plates. <a href="https://makerworld.com/en/models/959506-phoniebox-children-s-music-box#profileId-929184">Phoniebox model and print profile</a>.</li>
+      <li><strong>Owlbox.</strong> A full case with built-in speakers, switches and a rotary encoder. The Pi 4 build uses a PN532 reader and an audio DAC and amplifier board. The designer’s profile estimates 10.5 hours. <a href="https://makerworld.com/en/models/1914879-owlbox-rfid-tag-speaker-for-kids-phoniebox#profileId-2053948">Owlbox model and print profile</a> · <a href="https://github.com/XtracT/rfid_jukebox/blob/main/docs/manual.md">Assembly manual</a>.</li>
+    </ul>
+    <p>MakerWorld lists the A1 and larger printers for both full cases. Check the largest part at its original size on the A1 mini plate in Bambu Studio. If you use an RC522, check how it will mount in the space designed for the PN532. MakerWorld profile estimates were checked on 28 November 2026.</p>
     <h2>Test the card area first</h2>
     <ol>
       <li>Check that the bare reader scans your story and stop cards.</li>
