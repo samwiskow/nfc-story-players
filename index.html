@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Three ways to play local stories with picture cards, a Raspberry Pi or Home Assistant.">
+  <meta name="description" content="Four ways for children to choose audiobooks, using Raspberry Pi, Home Assistant or a Yoto Mini.">
   <title>Tap a card, play a story | NFC story player guide</title>
   <link rel="stylesheet" href="guide.css">
   <script src="guide.js" defer></script>
@@ -17,6 +17,7 @@
       <a href="phoniebox.html">Pi 4 Phoniebox</a>
       <a href="bedside.html">Pi 2 bedside</a>
       <a href="shield-cast.html">SHIELD Cast</a>
+      <a href="yoto-mini.html">Yoto Mini</a>
       <a href="enclosures.html">3D-printed cases</a>
       <a href="parts.html">Parts to check</a>
     </nav>
@@ -28,7 +29,7 @@
     <div class="wrap hero-inner">
       <div>
         <h1>Tap a card,<br> play a story.</h1>
-        <p>Use a Pi 4 for a standalone Phoniebox, a Pi 2 for a bedside speaker, or Home Assistant to cast a story to an NVIDIA SHIELD.</p>
+        <p>Build a Pi 4 Phoniebox, play stories on a Pi 2 or NVIDIA SHIELD with Home Assistant, or load free audiobooks onto a Yoto Mini.</p>
         <div class="hero-links"><a class="primary" href="phoniebox.html">Build the Pi 4 Phoniebox</a><a href="bedside.html">Set up the Pi 2 bedside player</a></div>
       </div>
       <div class="scheme">
@@ -39,18 +40,19 @@
             <div class="lane"><div><strong>Pi 4 Phoniebox</strong><small>Local MP3 → powered speaker</small></div></div>
             <div class="lane"><div><strong>Home Assistant</strong><small>Wi-Fi scan → Pi 2 bedside player or SHIELD</small></div></div>
           </div>
-          <figcaption>Use the same compatible picture card with each reader. <a href="#cards">Shared cards</a></figcaption>
+          <figcaption>The DIY builds can share a deck of compatible picture cards. <a href="#cards">Shared cards</a></figcaption>
         </figure>
       </div>
     </div>
   </div>
-  <div class="wrap paths" aria-label="Choose a build">
+  <div class="wrap paths" aria-label="Choose a player">
     <div class="path"><a href="phoniebox.html">Pi 4 Phoniebox</a><p>Play stories offline through a powered speaker with a 3.5 mm input.</p></div>
     <div class="path"><a href="bedside.html">Pi 2 bedside player</a><p>Use Home Assistant and a USB Wi-Fi adapter to play stories through a bedside speaker.</p></div>
     <div class="path"><a href="shield-cast.html">SHIELD Cast</a><p>Use Home Assistant to play an MP3 through the living-room AV setup.</p></div>
+    <div class="path"><a href="yoto-mini.html">Yoto Mini</a><p>Load free audiobooks onto a reusable card or pick stories by picture on the 4th Gen.</p></div>
   </div>
   <section id="cards" class="finish wrap" aria-labelledby="cards-title">
-    <h2 id="cards-title">Make one deck for all three</h2>
+    <h2 id="cards-title">Share cards between the DIY builds</h2>
     <p>Start with a <strong>13.56 MHz MIFARE Classic 1K (S50)</strong> card. Scan it on both readers before ordering more. Each build records the card ID it sees, so register the physical card once on each system. The MP3 stays on the player or server. <a href="https://github.com/MiczFlor/RPi-Jukebox-RFID/blob/v2.9.0/components/rfid-reader/RC522/README.md#working-cardstags">Phoniebox Classic card support</a> · <a href="https://docs.m5stack.com/en/unit/Unit_RFID2">M5Stack reader specification</a>.</p>
     <p>Use a different picture for each selection. Try a fox for one story, a moon for a bedtime playlist and a family photo for a recording. Use a bright stop card for the bedside reader. Test the deck with the child before you make more.</p>
   </section>

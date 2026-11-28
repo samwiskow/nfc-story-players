@@ -65,7 +65,7 @@
   .lane small { display: block; color: #d1e0d2; font-size: .77rem; line-height: 1.32; margin-top: .25rem; }
   .scheme figcaption { grid-column: 1/-1; color: #d1e0d2; padding-top: 1.5rem; font-size: .83rem; line-height: 1.4; }
   .scheme figcaption a { color: inherit; }
-  .paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+  .paths { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
   .path { padding: 1.55rem 2rem 1.55rem 0; }
   .path + .path { padding-left: 2rem; border-left: 1px solid var(--line); }
   .path a { display: inline-block; font-weight: 730; }
@@ -73,6 +73,7 @@
   .chapter { --chapter: #dbe8d5; --accent: #285e47; padding-block: clamp(3.5rem, 7vw, 6.4rem); border-bottom: 1px solid var(--line); }
   .chapter.ha { --chapter: #f2ddce; --accent: #7a432c; }
   .chapter.bedside { --chapter: #e1e7ec; --accent: #39576c; }
+  .chapter.yoto { --chapter: #f2e7c8; --accent: #765a25; }
   .chapter .lead { font-size: 1.06rem; color: var(--muted); max-width: 67ch; margin-bottom: 1.5rem; }
   .flow { display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; padding: 0; margin: 0 0 1.8rem; align-items: center; }
   .flow li { display: flex; align-items: center; gap: .45rem; font-size: .82rem; font-weight: 650; }
@@ -134,12 +135,18 @@
     .parts { max-width: 100%; }
     .bench { gap: 1.3rem; }
   }
+  @media (max-width: 58rem) {
+    .paths { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .path:nth-child(odd) { padding-left: 0; border-left: 0; }
+    .path:nth-child(n+3) { border-top: 1px solid var(--line); }
+  }
   @media (max-width: 38rem) {
     .paths { grid-template-columns: 1fr; }
     .path, .path + .path { padding: .92rem 0; border-left: 0; }
     .path + .path { border-top: 1px solid var(--line); }
   }
   @media (max-width: 29rem) {
+    html { scroll-padding-top: 7rem; }
     .bar nav { gap: .32rem .85rem; }
     .bar .wrap { gap: .3rem .7rem; min-height: 3.35rem; padding-block: .4rem; }
     .bar a, .print { font-size: .76rem; }
