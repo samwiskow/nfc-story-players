@@ -28,17 +28,41 @@
   <section id="enclosures" class="finish wrap" aria-labelledby="enclosures-title">
     <h1 id="enclosures-title">Print a case on the A1 mini</h1>
     <p>The Bambu Lab A1 mini has a build volume of <strong>180 × 180 × 180 mm</strong>. Use PLA for the first test. For the Pi 4 case, print the base and lid as separate parts and check both on the A1 mini plate in Bambu Studio. <a href="https://store.bblcdn.eu/s8/default/87c1a9ef9f3a438a87d8f19fd8faea58/Bambu-Lab-A1-mini-tech-specs.pdf">A1 mini specifications</a>.</p>
+    <h2 id="makerworld-options">Ready-made models on MakerWorld</h2>
+    <p>The illustrations show the parts each design needs. Open the MakerWorld listings for photos of the actual prints.</p>
+    <ul class="print-options">
+      <li id="rc522-cover">
+        <figure class="guide-figure">
+          <img src="assets/cover-layout.webp" width="880" height="550" alt="Small RFID board and a snap-on lid beside it" loading="lazy" decoding="async">
+          <figcaption>Reader and lid</figcaption>
+        </figure>
+        <h3>RC522 snap-fit cover</h3>
+        <p>A small first print for any of the DIY builds that use the RC522 and a separate speaker. It covers the reader and leaves the pins accessible. MakerWorld lists an A1 mini profile with a 48-minute estimate. Check that your reader and its fitted pin header match the model. <a href="https://makerworld.com/en/models/1138722-rfid-rc522-snap-fit-cover-no-glue-screws-needed#profileId-1140692">RC522 cover and print profile</a>.</p>
+      </li>
+      <li>
+        <figure class="guide-figure">
+          <img src="assets/radio-layout.webp" width="880" height="550" alt="Radio-shaped enclosure with a card slot, grille and dial" loading="lazy" decoding="async">
+          <figcaption>Card slot and dial</figcaption>
+        </figure>
+        <h3>Radio-style Phoniebox</h3>
+        <p>A full case with a card slot. The listed build uses a Pi 4, PN532 reader, rotary encoder and power bank. The designer’s profile estimates about 33 hours across five plates. <a href="https://makerworld.com/en/models/959506-phoniebox-children-s-music-box#profileId-929184">Phoniebox model and print profile</a>.</p>
+      </li>
+      <li>
+        <figure class="guide-figure">
+          <img src="assets/speaker-layout.webp" width="880" height="550" alt="Two speaker drivers and a reader board drawn apart inside a generic enclosure" loading="lazy" decoding="async">
+          <figcaption>Internal speaker layout</figcaption>
+        </figure>
+        <h3>Owlbox</h3>
+        <p>A full case with built-in speakers, switches and a rotary encoder. The Pi 4 build uses a PN532 reader and an audio DAC and amplifier board. The designer’s profile estimates 10.5 hours. <a href="https://makerworld.com/en/models/1914879-owlbox-rfid-tag-speaker-for-kids-phoniebox#profileId-2053948">Owlbox model and print profile</a> · <a href="https://github.com/XtracT/rfid_jukebox/blob/main/docs/manual.md">Assembly manual</a>.</p>
+      </li>
+    </ul>
+    <p>MakerWorld lists the A1 and larger printers for both full cases. Check the largest part at its original size on the A1 mini plate in Bambu Studio. If you use an RC522, check how it will mount in the space designed for the PN532. MakerWorld profile estimates were checked on 28 November 2026.</p>
+
+    <h2>Design a case for your build</h2>
     <ul>
       <li><strong>Pi 4 Phoniebox.</strong> Make a low box with a vented base and a removable lid. Put the RC522 just below a flat area marked with a card symbol. Place it beside the Pi so the antenna is clear of the Pi and its connectors. Leave access to USB-C power, the 3.5 mm jack and the microSD card. Keep the powered speaker separate. <a href="https://pip.raspberrypi.com/categories/559-mechanical">Pi 4 mounting drawing</a>.</li>
       <li><strong>Pi 2 bedside and SHIELD Cast.</strong> The part the child touches is a small USB-powered reader case. Use a standard Pi 2 case by the speaker. For your bare ESP8266 and RC522, measure both boards with the headers and cables fitted. Leave an opening for the micro-USB plug and keep the ESP8266’s Wi-Fi antenna clear of metal. The plug-together ATOM Lite and RFID Unit 2 build has its own case files. <a href="https://github.com/luka6000/non-iron-tagreader/tree/main/STLs">ATOM Lite case files</a>.</li>
     </ul>
-    <h2 id="makerworld-options">Ready-made models on MakerWorld</h2>
-    <ul>
-      <li id="rc522-cover"><strong>RC522 snap-fit cover.</strong> A small first print for any of the DIY builds that use the RC522 and a separate speaker. It covers the reader and leaves the pins accessible. MakerWorld lists an A1 mini profile with a 48-minute estimate. Check that your reader and its fitted pin header match the model. <a href="https://makerworld.com/en/models/1138722-rfid-rc522-snap-fit-cover-no-glue-screws-needed#profileId-1140692">RC522 cover and print profile</a>.</li>
-      <li><strong>Radio-style Phoniebox.</strong> A full case with a card slot. The listed build uses a Pi 4, PN532 reader, rotary encoder and power bank. The designer’s profile estimates about 33 hours across five plates. <a href="https://makerworld.com/en/models/959506-phoniebox-children-s-music-box#profileId-929184">Phoniebox model and print profile</a>.</li>
-      <li><strong>Owlbox.</strong> A full case with built-in speakers, switches and a rotary encoder. The Pi 4 build uses a PN532 reader and an audio DAC and amplifier board. The designer’s profile estimates 10.5 hours. <a href="https://makerworld.com/en/models/1914879-owlbox-rfid-tag-speaker-for-kids-phoniebox#profileId-2053948">Owlbox model and print profile</a> · <a href="https://github.com/XtracT/rfid_jukebox/blob/main/docs/manual.md">Assembly manual</a>.</li>
-    </ul>
-    <p>MakerWorld lists the A1 and larger printers for both full cases. Check the largest part at its original size on the A1 mini plate in Bambu Studio. If you use an RC522, check how it will mount in the space designed for the PN532. MakerWorld profile estimates were checked on 28 November 2026.</p>
     <h2>Test the card area first</h2>
     <ol>
       <li>Check that the bare reader scans your story and stop cards.</li>

@@ -49,10 +49,18 @@
           <li id="speaker-test">
             <h2>Play one MP3 on the SHIELD</h2>
             <p>Put <code>fox-story.mp3</code> in Home Assistant’s <strong>My media</strong> through the Media browser, or copy it into <code>/media</code> on Home Assistant OS. Select the SHIELD’s <strong>Google Cast</strong> entity in the media browser and play the file. The Android TV Remote integration handles remote buttons and apps.</p>
+            <figure class="route-figure">
+              <figcaption>Example media selection in Home Assistant</figcaption>
+              <ol class="flow" aria-label="Select the Cast player and story"><li><span>Media</span></li><li><span>SHIELD (Google Cast)</span></li><li><span>My media</span></li><li><span>fox-story.mp3</span></li></ol>
+            </figure>
             <p>Check where the sound comes out and whether casting wakes the TV or receiver. The SHIELD needs to reach Home Assistant’s internal URL to fetch the file. <a href="https://www.home-assistant.io/integrations/media_source/">Local media</a> · <a href="https://www.home-assistant.io/integrations/cast/#playing-media">Google Cast setup</a>.</p>
           </li>
           <li id="ha-reader">
             <h2>Connect the shared Home Assistant reader</h2>
+            <figure class="guide-figure reader-figure">
+              <img src="assets/rc522.webp" width="441" height="650" alt="Blue RC522 reader with a rectangular antenna and eight header pins" loading="lazy" decoding="async">
+              <figcaption>The flat coil on the RC522 goes behind the card target. Leave clearance for the header at the other end. <a href="https://commons.wikimedia.org/wiki/File:RFID-RC522.jpg">JrawX / Wikimedia Commons</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. Resized.</figcaption>
+            </figure>
             <p><strong>Use a NodeMCU-style ESP8266.</strong> Power the board by micro-USB for setup. Use the <code>nodemcuv2</code> board profile in ESPHome. <a href="https://esphome.io/components/esp8266/">ESP8266 board profiles</a> · <a href="https://github.com/nodemcu/nodemcu-devkit-v1.0">NodeMCU reference board</a>.</p>
             <p>For an SPI RC522 module, connect <strong>SCK to D5, MISO to D6, MOSI to D7, CS to D1 and RST to D2</strong>. CS may be marked SDA or NSS. Use <strong>3V3 and GND</strong> for reader power. The ESPHome configuration can leave IRQ open. Set up <code>spi</code> and <code>rc522_spi</code>, and forward scans with <code>homeassistant.tag_scanned</code>. Check for the tag in <strong>Settings → Tags</strong>. <a href="https://esphome.io/components/binary_sensor/rc522/">ESPHome wiring and scan example</a>.</p>
             <details><summary>Use the plug-together reader</summary><p>Connect <strong>ATOM Lite → Grove cable → RFID Unit 2</strong>. Connect the ATOM Lite to your computer with a USB-C data cable. Open the project’s web installer in desktop Chrome or Edge, choose <strong>Non-Iron TagReader Atom Lite</strong> and flash it. Use the Home Assistant Companion app’s Bluetooth setup to give the reader Wi-Fi access, then add the discovered ESPHome device in Home Assistant. The reader handles the taps after setup. <a href="https://luka6000.github.io/non-iron-tagreader/#installation">Flash and set up the reader</a>.</p></details>

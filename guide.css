@@ -49,22 +49,24 @@
   .hero-links a { font-size: .92rem; font-weight: 690; color: #f6fbf0; padding-block: .3rem; }
   .hero-links .primary { display: inline-block; background: #e3edd7; color: #1d392b; text-decoration: none; padding: .58rem .92rem; border-radius: .35rem; }
   .hero-links .primary:hover { background: #f6faef; }
-  .scheme { position: relative; padding: 1.7rem 1.5rem 1.25rem; border: 1px solid #68816d; background: var(--forest-deep); border-radius: .82rem; }
-  .scheme figure { display: grid; align-items: center; grid-template-columns: minmax(5rem, .7fr) 2.75rem minmax(0, 1.4fr); }
-  .story-card { aspect-ratio: 5/7; min-width: 0; width: min(100%, 7rem); justify-self: center; background: #edd1b4; border-radius: .58rem; color: #532e23; border: 1px solid #fff0d6; box-shadow: 0 .65rem 1rem #101d16; display: grid; place-items: center; transform: rotate(-8deg); }
-  .card-moon { width: 58%; aspect-ratio: 1; border-radius: 50%; background: #7d3c2b; position: relative; overflow: hidden; }
-  .card-moon::before { content: ''; position: absolute; width: 70%; aspect-ratio: 1; border-radius: 50%; background: #edd1b4; top: -9%; left: 38%; }
-  .card-moon::after { content: ''; position: absolute; width: 10%; aspect-ratio: 1; border-radius: 50%; background: #7d3c2b; top: 27%; right: 18%; }
-  .fork { height: 50%; position: relative; border-right: 1px solid #a5bfab; }
-  .fork::before { position: absolute; top: 50%; left: 0; right: 0; content: ''; border-top: 1px solid #a5bfab; }
-  .lanes { display: grid; gap: 1.25rem; }
-  .lane { display: flex; align-items: center; min-width: 0; }
-  .lane::before { flex: 0 0 1.05rem; border-top: 1px solid #a5bfab; content: ''; }
-  .lane div { width: 100%; min-width: 0; padding: .75rem .9rem; border: 1px solid #71917c; border-radius: .45rem; background: #253e31; }
-  .lane strong { display: block; font-size: .93rem; line-height: 1.3; }
-  .lane small { display: block; color: #d1e0d2; font-size: .77rem; line-height: 1.32; margin-top: .25rem; }
-  .scheme figcaption { grid-column: 1/-1; color: #d1e0d2; padding-top: 1.5rem; font-size: .83rem; line-height: 1.4; }
-  .scheme figcaption a { color: inherit; }
+  .guide-figure { margin-block: .75rem 1rem; }
+  .guide-figure img { display: block; width: 100%; height: auto; border-radius: .55rem; background: #f0eadc; }
+  .guide-figure figcaption, .route-figure figcaption { margin-top: .48rem; color: var(--muted); font-size: .84rem; line-height: 1.45; }
+  .overview-figure { margin: 0; }
+  .overview-figure figcaption, .overview-figure a { color: #e2eddf; }
+  .guide-photo-grid, .finish .print-options { display: grid; gap: clamp(1rem, 3vw, 2rem); margin: 0 0 1.5rem; }
+  .guide-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .yoto-photos { max-width: 54rem; margin-block: 0 2rem; }
+  .guide-photo-grid .guide-figure, .print-options .guide-figure { margin: 0; }
+  .parts-photos, .finish .print-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .parts-photos .guide-figure img { height: clamp(8rem, 17vw, 16rem); object-fit: contain; }
+  .reader-figure img { max-height: 16rem; object-fit: contain; }
+  .finish .print-options { list-style: none; max-width: none; padding: 0; }
+  .finish .print-options > li { margin: 0; }
+  .print-options h3 { margin: .8rem 0 .4rem; font-size: 1.12rem; }
+  .print-options figure figcaption { margin-bottom: .15rem; }
+  .route-figure { margin-block: .7rem; }
+  .route-figure .flow { margin: .35rem 0 0; }
   .paths { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
   .path { padding: 1.55rem 2rem 1.55rem 0; }
   .path + .path { padding-left: 2rem; border-left: 1px solid var(--line); }
@@ -130,7 +132,7 @@
     .wrap { width: min(100% - 2.1rem, 72rem); }
     .hero-inner, .build, .bench { grid-template-columns: minmax(0, 1fr); }
     .hero-inner { gap: 2rem; }
-    .scheme { max-width: 30rem; }
+    .overview-figure { max-width: 30rem; }
     .parts, .steps { grid-column: 1; grid-row: auto; }
     .parts { max-width: 100%; }
     .bench { gap: 1.3rem; }
@@ -141,7 +143,9 @@
     .path:nth-child(n+3) { border-top: 1px solid var(--line); }
   }
   @media (max-width: 38rem) {
-    .paths { grid-template-columns: 1fr; }
+    .paths, .guide-photo-grid, .finish .print-options { grid-template-columns: 1fr; }
+    .finish .print-options { max-width: 31rem; }
+    .finish .print-options > li + li { padding-top: 1rem; border-top: 1px solid var(--line); }
     .path, .path + .path { padding: .92rem 0; border-left: 0; }
     .path + .path { border-top: 1px solid var(--line); }
   }
@@ -150,17 +154,13 @@
     .bar nav { gap: .32rem .85rem; }
     .bar .wrap { gap: .3rem .7rem; min-height: 3.35rem; padding-block: .4rem; }
     .bar a, .print { font-size: .76rem; }
-    .scheme { padding: 1.15rem .85rem; }
-    .scheme figure { grid-template-columns: minmax(3.5rem, .6fr) 1.2rem minmax(0, 1.4fr); }
-    .lane::before { flex-basis: .6rem; }
-    .lane div { padding: .55rem; }
     .steps > li { padding-left: 2.15rem; }
     .pins th, .pins td { padding-inline: .28rem; }
   }
   @page { size: A4; margin: 12mm 13mm; }
   @media print {
     :root { --paper: white; --white: white; }
-    .bar, .skip, .hero-links, .copy, .scheme, .paths { display: none !important; }
+    .bar, .skip, .hero-links, .copy, .overview-figure, .paths { display: none !important; }
     body { font-size: 10.25pt; line-height: 1.36; }
     .wrap { width: 100%; }
     .hero, .code-box, .code-bar { color: #111; background: white; }
@@ -190,6 +190,10 @@
     #bedside .bench, #home-assistant .bench { display: grid; grid-template-columns: 1.3fr 1fr; gap: .85rem; break-inside: avoid; }
     #bedside .code-box { margin-block: .4rem; }
     .links { margin-top: .45rem; }
+    .guide-figure { break-inside: avoid; margin-block: .4rem .6rem; }
+    .guide-figure img, .parts-photos .guide-figure img { max-height: 32mm; object-fit: contain; }
+    .guide-photo-grid, .finish .print-options { gap: .75rem; margin-bottom: .65rem; }
+    .finish .print-options > li { break-inside: avoid; }
     .finish p { margin-bottom: .35rem; }
     pre { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.38; }
     #bedside pre { padding-block: .48rem; }

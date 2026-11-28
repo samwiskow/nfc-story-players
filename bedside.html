@@ -47,6 +47,10 @@
         <ol class="steps">
           <li>
             <h2>Prepare the Pi and connect the speaker</h2>
+            <figure class="guide-figure">
+              <img src="assets/pi-2-ports.webp" width="960" height="763" alt="Side of a Raspberry Pi 2 showing the micro-USB, HDMI and round audio ports" loading="lazy" decoding="async">
+              <figcaption>The Pi 2 takes power through micro-USB. Connect the powered speaker to the round 3.5 mm jack beside HDMI. <a href="https://commons.wikimedia.org/wiki/File:Raspberry-Pi-2-Bare-BR.jpg">Evan-Amos / Wikimedia Commons</a>, public domain. Resized.</figcaption>
+            </figure>
             <p>Use a <strong>32-bit Raspberry Pi OS Lite</strong> image for revision 1.1. Set the Wi-Fi name, password and country in Imager and enable SSH for setup from another computer. Plug in the USB Wi-Fi adapter and powered speaker, then boot. Run <code>nmcli device status</code> to check that Wi-Fi is connected and <code>ip -4 -br address</code> to find its address. If the Pi does not see the adapter, use Ethernet to finish the first test. <a href="https://www.raspberrypi.com/documentation/computers/configuration.html">Raspberry Pi wireless setup</a>.</p>
             <p>Start with the speaker volume low. Install the player and its command-line control tool on the Pi.</p>
             <div class="code-box"><div class="code-bar"><span>Terminal on the Pi 2</span><button type="button" class="copy" hidden>Copy commands</button></div><pre tabindex="0" aria-label="Install MPD and the mpc client"><code>sudo apt update
